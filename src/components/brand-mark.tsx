@@ -16,14 +16,17 @@ export function BrandMark({
   return (
     <Link href={href} className={`inline-flex items-center gap-2.5 ${className}`}>
       <Image
-        src="/olama-icon.png"
+        src="/olama-mark.png"
         alt="Olama"
         width={px}
         height={px}
-        className="rounded-xl"
+        unoptimized
+        className="rounded-2xl"
         priority
       />
-      <span className={`${text} font-semibold tracking-tight text-zinc-100`}>Olama</span>
+      <span className={`${text} hidden font-semibold tracking-tight text-foreground min-[380px]:inline`}>
+        Olama
+      </span>
     </Link>
   );
 }

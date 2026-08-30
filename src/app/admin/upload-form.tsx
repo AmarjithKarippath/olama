@@ -78,7 +78,7 @@ export function UploadForm({ maxUploadMb }: { maxUploadMb: number }) {
         onDragOver={(event) => event.preventDefault()}
         onDrop={onDrop}
         onClick={() => inputRef.current?.click()}
-        className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/60 px-6 py-12 text-center hover:border-accent/60"
+        className="flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-card px-5 py-10 text-center shadow-sm transition hover:border-zinc-400 sm:px-6 sm:py-12 dark:hover:border-zinc-500"
       >
         <input
           ref={inputRef}
@@ -87,8 +87,11 @@ export function UploadForm({ maxUploadMb }: { maxUploadMb: number }) {
           className="hidden"
           onChange={(event) => setFile(event.target.files?.[0] ?? null)}
         />
-        <p className="font-medium">Drop an MP4, MOV, or WebM</p>
-        <p className="mt-1 text-sm text-zinc-400">
+        <p className="font-medium">
+          <span className="lg:hidden">Choose an MP4, MOV, or WebM</span>
+          <span className="hidden lg:inline">Drop an MP4, MOV, or WebM</span>
+        </p>
+        <p className="mt-1 text-sm text-muted">
           {file ? file.name : `Up to ${maxUploadMb} MB`}
         </p>
       </div>
@@ -97,18 +100,18 @@ export function UploadForm({ maxUploadMb }: { maxUploadMb: number }) {
         placeholder="Title (optional)"
         value={title}
         onChange={(event) => setTitle(event.target.value)}
-        className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 outline-none ring-accent/40 focus:ring-2"
+        className="min-h-12 rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none ring-zinc-400/50 focus:ring-2 dark:ring-zinc-500/50"
       />
       {pending ? (
-        <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
-          <div className="h-full bg-accent transition-all" style={{ width: `${progress}%` }} />
+        <div className="h-2 overflow-hidden rounded-full bg-surface">
+          <div className="h-full bg-foreground transition-all" style={{ width: `${progress}%` }} />
         </div>
       ) : null}
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
       {shareUrl ? (
-        <p className="rounded-xl bg-zinc-900 px-4 py-3 text-sm">
+        <p className="rounded-xl bg-card px-4 py-3 text-sm ring-1 ring-border">
           Live at{" "}
-          <a href={shareUrl} className="text-accent underline" target="_blank" rel="noreferrer">
+          <a href={shareUrl} className="break-all text-foreground underline" target="_blank" rel="noreferrer">
             {shareUrl}
           </a>
         </p>
@@ -116,7 +119,7 @@ export function UploadForm({ maxUploadMb }: { maxUploadMb: number }) {
       <button
         type="submit"
         disabled={!file || pending}
-        className="rounded-xl bg-accent px-4 py-3 font-medium text-white disabled:opacity-50"
+        className="min-h-12 rounded-xl bg-foreground px-4 py-3 font-medium text-background hover:opacity-90 disabled:opacity-50"
       >
         {pending ? `Uploading ${progress}%` : "Upload and get link"}
       </button>

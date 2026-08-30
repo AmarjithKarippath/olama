@@ -1,18 +1,19 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { PlatformIcon } from "@/components/platform-icon";
 import { PLATFORM_LABELS, type Platform } from "@/lib/platforms";
 import { SURVEY, surveyQuestion } from "@/lib/survey";
 
 const BUTTONS: { id: Platform; label: string }[] = [
-  { id: "mac", label: "Mac" },
-  { id: "windows", label: "Windows" },
-  { id: "linux", label: "Linux" },
-  { id: "chrome", label: "Chrome extension" },
+  { id: "mac", label: "for Mac" },
+  { id: "windows", label: "for Windows" },
+  { id: "linux", label: "for Linux" },
+  { id: "chrome", label: "Add to Chrome" },
 ];
 
 const inputClass =
-  "rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-100 outline-none ring-accent/40 focus:ring-2";
+  "rounded-xl border border-border bg-surface px-4 py-3 text-foreground outline-none ring-zinc-400/50 focus:ring-2 dark:ring-zinc-500/50";
 
 export function DownloadWaitlist() {
   const [platform, setPlatform] = useState<Platform | null>(null);
@@ -125,38 +126,40 @@ export function DownloadWaitlist() {
 
   return (
     <>
-      <div className="grid max-w-md grid-cols-2 gap-3">
+      <div className="grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
         {BUTTONS.map((button) => (
           <button
             key={button.id}
             type="button"
             onClick={() => openPlatform(button.id)}
-            className="rounded-xl border border-zinc-700 px-4 py-3 text-sm font-medium hover:border-accent hover:bg-zinc-900"
+            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-center text-sm font-medium shadow-sm transition hover:border-zinc-400 hover:bg-surface hover:shadow-md sm:min-h-12 sm:px-4 sm:py-3.5 dark:hover:border-zinc-500"
           >
-            {button.label}
+            <PlatformIcon platform={button.id} className="size-6 shrink-0 sm:size-5" />
+            <span className="min-w-0">{button.label}</span>
           </button>
         ))}
       </div>
 
       {platform ? (
         <div
-          className="fixed inset-0 z-20 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-20 flex items-end justify-center bg-overlay sm:items-center sm:p-4"
           onClick={close}
         >
           <div
-            className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-950 p-6"
+            className="max-h-[min(92dvh,100%)] w-full max-w-md overflow-y-auto rounded-t-3xl border border-border bg-card p-5 shadow-2xl sm:rounded-3xl sm:p-6"
+            style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
             onClick={(event) => event.stopPropagation()}
           >
             {step === "done" ? (
               <div className="flex flex-col gap-4">
                 <h2 className="text-xl font-semibold">You're on the waitlist</h2>
-                <p className="text-sm text-zinc-400">
+                <p className="text-sm text-muted">
                   Thanks. We'll email you when the {PLATFORM_LABELS[platform]} download is ready.
                 </p>
                 <button
                   type="button"
                   onClick={close}
-                  className="rounded-xl bg-accent px-4 py-3 font-medium text-white"
+                  className="min-h-12 rounded-xl bg-foreground px-4 py-3 font-medium text-background hover:opacity-90"
                 >
                   Close
                 </button>
@@ -164,24 +167,26 @@ export function DownloadWaitlist() {
             ) : step === 0 ? (
               <form onSubmit={saveContact} className="flex flex-col gap-4">
                 <h2 className="text-xl font-semibold">Join the waitlist</h2>
-                <p className="text-sm text-zinc-400">
+                <p className="text-sm text-muted">
                   {PLATFORM_LABELS[platform]} isn't available yet. Leave your name and email.
                 </p>
-                <label className="flex flex-col gap-2 text-sm text-zinc-400">
+                <label className="flex flex-col gap-2 text-sm text-muted">
                   Name
                   <input
                     required
-                    autoFocus
+                    autoComplete="name"
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     className={inputClass}
                   />
                 </label>
-                <label className="flex flex-col gap-2 text-sm text-zinc-400">
+                <label className="flex flex-col gap-2 text-sm text-muted">
                   Email
                   <input
                     required
                     type="email"
+                    autoComplete="email"
+                    inputMode="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     className={inputClass}
@@ -192,14 +197,14 @@ export function DownloadWaitlist() {
                   <button
                     type="button"
                     onClick={close}
-                    className="flex-1 rounded-xl border border-zinc-700 px-4 py-3 text-sm"
+                    className="min-h-12 flex-1 rounded-xl border border-border px-4 py-3 text-sm"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={pending}
-                    className="flex-1 rounded-xl bg-accent px-4 py-3 text-sm font-medium text-white disabled:opacity-50"
+                    className="min-h-12 flex-1 rounded-xl bg-foreground px-4 py-3 text-sm font-medium text-background hover:opacity-90 disabled:opacity-50"
                   >
                     {pending ? "Saving…" : "Continue"}
                   </button>
@@ -207,7 +212,7 @@ export function DownloadWaitlist() {
               </form>
             ) : question ? (
               <form onSubmit={saveAnswer} className="flex flex-col gap-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">
+                <p className="text-xs uppercase tracking-[0.2em] text-muted">
                   {question.step} of {SURVEY.length}
                 </p>
                 <h2 className="text-xl font-semibold">{question.title}</h2>
@@ -217,8 +222,8 @@ export function DownloadWaitlist() {
                       key={option.id}
                       className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-3 text-sm ${
                         choice === option.id
-                          ? "border-accent bg-zinc-900"
-                          : "border-zinc-800 hover:border-zinc-600"
+                          ? "border-zinc-400 bg-surface dark:border-zinc-500"
+                          : "border-border hover:border-zinc-400 dark:hover:border-zinc-500"
                       }`}
                     >
                       <input
@@ -251,7 +256,7 @@ export function DownloadWaitlist() {
                 <button
                   type="submit"
                   disabled={pending || !choice}
-                  className="rounded-xl bg-accent px-4 py-3 text-sm font-medium text-white disabled:opacity-50"
+                  className="min-h-12 rounded-xl bg-foreground px-4 py-3 text-sm font-medium text-background hover:opacity-90 disabled:opacity-50"
                 >
                   {pending ? "Saving…" : question.step === 5 ? "Finish" : "Continue"}
                 </button>

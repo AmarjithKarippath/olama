@@ -15,7 +15,7 @@ export function LogoutButton() {
     <button
       type="button"
       onClick={logout}
-      className="text-sm text-zinc-400 hover:text-zinc-100"
+      className="text-sm text-muted hover:text-foreground"
     >
       Sign out
     </button>

@@ -29,22 +29,22 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex w-full max-w-sm flex-col gap-4">
-      <label className="flex flex-col gap-2 text-sm text-zinc-400">
+      <label className="flex flex-col gap-2 text-sm text-muted">
         Password
         <input
           type="password"
           name="password"
-          autoFocus
+          autoComplete="current-password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-100 outline-none ring-accent/40 focus:ring-2"
+          className="min-h-12 rounded-xl border border-border bg-surface px-4 py-3 text-base text-foreground outline-none ring-zinc-400/50 focus:ring-2 dark:ring-zinc-500/50"
         />
       </label>
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
       <button
         type="submit"
         disabled={pending || !password}
-        className="rounded-xl bg-accent px-4 py-3 font-medium text-white disabled:opacity-50"
+        className="min-h-12 rounded-xl bg-foreground px-4 py-3 font-medium text-background hover:opacity-90 disabled:opacity-50"
       >
         {pending ? "Signing in…" : "Sign in"}
       </button>

@@ -56,10 +56,10 @@ export default async function WatchPage({ params }: Props) {
   }
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-4 pt-24 pb-8 sm:px-6">
-      <div className="overflow-hidden rounded-2xl bg-black">
+    <main className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-4 pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-24">
+      <div className="overflow-hidden rounded-2xl shadow-xl ring-1 ring-border sm:rounded-3xl">
         <video
-          className="aspect-video w-full bg-black"
+          className="block h-auto w-full bg-transparent"
           controls
           playsInline
           preload="metadata"
@@ -69,7 +69,9 @@ export default async function WatchPage({ params }: Props) {
           Your browser does not support video playback.
         </video>
       </div>
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight">{video.title}</h1>
+      <h1 className="mt-5 text-xl font-semibold tracking-tight break-words sm:mt-6 sm:text-2xl">
+        {video.title}
+      </h1>
     </main>
   );
 }

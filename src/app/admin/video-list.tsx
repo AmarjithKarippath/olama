@@ -52,28 +52,38 @@ export function VideoList({ videos }: { videos: Item[] }) {
   }
 
   if (videos.length === 0) {
-    return <p className="text-sm text-zinc-500">No videos yet.</p>;
+    return <p className="text-sm text-muted">No videos yet.</p>;
   }
 
   return (
-    <ul className="divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
+    <ul className="divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
       {videos.map((video) => (
         <li key={video.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center">
+          <img
+            src={`/v/${video.id}/poster`}
+            alt=""
+            className="h-40 w-full shrink-0 rounded-2xl object-cover ring-1 ring-border sm:h-16 sm:w-28"
+          />
           <div className="min-w-0 flex-1">
-            <a href={video.url} className="truncate font-medium hover:text-accent" target="_blank" rel="noreferrer">
+            <a
+              href={video.url}
+              className="block truncate font-medium hover:underline"
+              target="_blank"
+              rel="noreferrer"
+            >
               {video.title}
             </a>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-muted">
               {new Date(video.createdAt).toLocaleString()}
               {video.durationSec != null ? ` · ${formatDuration(video.durationSec)}` : ""}
               {` · ${formatSize(video.sizeBytes)}`}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
             <button
               type="button"
               onClick={() => copy(video.url, video.id)}
-              className="rounded-lg border border-zinc-700 px-3 py-2 text-sm hover:bg-zinc-800"
+              className="min-h-11 rounded-xl border border-border px-3 py-2 text-sm transition hover:bg-surface"
             >
               {copied === video.id ? "Copied" : "Copy link"}
             </button>
@@ -81,7 +91,7 @@ export function VideoList({ videos }: { videos: Item[] }) {
               type="button"
               disabled={busy === video.id}
               onClick={() => remove(video.id, video.title)}
-              className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-red-300 hover:bg-zinc-800 disabled:opacity-50"
+              className="min-h-11 rounded-xl border border-border px-3 py-2 text-sm text-red-500 transition hover:bg-surface disabled:opacity-50"
             >
               Delete
             </button>
