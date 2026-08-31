@@ -60,7 +60,7 @@ export function VideoList({ videos }: { videos: Item[] }) {
       {videos.map((video) => (
         <li key={video.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center">
           <img
-            src={`/v/${video.id}/poster`}
+            src={`/share/${video.id}/poster`}
             alt=""
             className="h-40 w-full shrink-0 rounded-2xl object-cover ring-1 ring-border sm:h-16 sm:w-28"
           />

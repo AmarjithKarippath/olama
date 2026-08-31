@@ -54,6 +54,8 @@ export async function POST(request: Request) {
     frustrationOther: null,
     shareWith: null,
     price: null,
+    expectations: null,
+    expectationsOther: null,
     createdAt: Date.now(),
   });
 

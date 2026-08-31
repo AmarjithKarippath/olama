@@ -24,6 +24,8 @@ export const waitlist = sqliteTable("waitlist", {
   frustrationOther: text("frustration_other"),
   shareWith: text("share_with"),
   price: text("price"),
+  expectations: text("expectations"),
+  expectationsOther: text("expectations_other"),
   createdAt: integer("created_at").notNull(),
 });
 

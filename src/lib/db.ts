@@ -22,6 +22,8 @@ function ensureWaitlistColumns(sqlite: Database.Database) {
     frustration_other: "TEXT",
     share_with: "TEXT",
     price: "TEXT",
+    expectations: "TEXT",
+    expectations_other: "TEXT",
   };
   for (const [name, definition] of Object.entries(needed)) {
     if (!cols.has(name)) {
@@ -63,6 +65,8 @@ export function db() {
       frustration_other TEXT,
       share_with TEXT,
       price TEXT,
+      expectations TEXT,
+      expectations_other TEXT,
       created_at INTEGER NOT NULL
     );
     CREATE UNIQUE INDEX IF NOT EXISTS waitlist_email_platform ON waitlist (email, platform);

@@ -6,8 +6,8 @@ export type SurveyOption = {
 
 export type SurveyQuestion = {
   step: 1 | 2 | 3 | 4 | 5;
-  field: "useCase" | "currentTool" | "frustration" | "shareWith" | "price";
-  otherField?: "useCaseOther" | "currentToolOther" | "frustrationOther";
+  field: "useCase" | "currentTool" | "frustration" | "shareWith" | "expectations";
+  otherField?: "useCaseOther" | "currentToolOther" | "frustrationOther" | "expectationsOther";
   title: string;
   options: SurveyOption[];
 };
@@ -33,8 +33,7 @@ export const SURVEY: SurveyQuestion[] = [
     otherField: "currentToolOther",
     title: "How do you currently record and share screen videos?",
     options: [
-      { id: "loom", label: "Loom" },
-      { id: "meet", label: "Zoom / Google Meet recordings" },
+      { id: "meet", label: "Google Meet recordings" },
       { id: "quicktime", label: "QuickTime + manual upload" },
       { id: "obs", label: "OBS or other tools" },
       { id: "none", label: "I don’t really do it (too much friction)" },
@@ -62,24 +61,24 @@ export const SURVEY: SurveyQuestion[] = [
     title: "Who do you mainly share these recordings with?",
     options: [
       { id: "team", label: "Internal team / colleagues" },
-      { id: "clients", label: "Clients / external stakeholders" },
-      { id: "both", label: "Both" },
+      { id: "social", label: "Social media / content sharing" },
+      { id: "demo", label: "Demo / presentation" },
+      { id: "sales", label: "Sales / marketing" },
+      { id: "tutorials", label: "Tutorials / content creation" },
       { id: "myself", label: "Just myself (for documentation)" },
+      { id: "other", label: "Other", hasOther: true },
     ],
   },
+
   {
     step: 5,
-    field: "price",
-    title: "If this tool solves your problem well, what feels like a fair price?",
+    field: "expectations",
+    otherField: "expectationsOther",
+    title: "What are your expectations for our screen recording tool?",
     options: [
-      { id: "free", label: "Free only" },
-      { id: "5-8", label: "$5–8 / month" },
-      { id: "10-15", label: "$10–15 / month" },
-      { id: "15-20", label: "$15–20 / month" },
-      { id: "one-time", label: "One-time purchase ($40–80)" },
-      { id: "depends", label: "Depends on features" },
+      { id: "other", label: "Other", hasOther: true },
     ],
-  },
+  }
 ];
 
 export function surveyQuestion(step: number): SurveyQuestion | undefined {

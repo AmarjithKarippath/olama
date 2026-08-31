@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { PlatformIcon } from "@/components/platform-icon";
-import { PLATFORM_LABELS, type Platform } from "@/lib/platforms";
+import { type Platform } from "@/lib/platforms";
 import { SURVEY, surveyQuestion } from "@/lib/survey";
 
 const BUTTONS: { id: Platform; label: string }[] = [
@@ -11,6 +11,13 @@ const BUTTONS: { id: Platform; label: string }[] = [
   { id: "linux", label: "for Linux" },
   { id: "chrome", label: "Add to Chrome" },
 ];
+
+const PLATFORM_SHORT: Record<Platform, string> = {
+  mac: "Mac",
+  windows: "Windows",
+  linux: "Linux",
+  chrome: "Chrome",
+};
 
 const inputClass =
   "rounded-xl border border-border bg-surface px-4 py-3 text-foreground outline-none ring-zinc-400/50 focus:ring-2 dark:ring-zinc-500/50";
@@ -151,24 +158,36 @@ export function DownloadWaitlist() {
             onClick={(event) => event.stopPropagation()}
           >
             {step === "done" ? (
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col items-center gap-4 py-2 text-center">
+                <div className="flex size-16 items-center justify-center rounded-full bg-emerald-500 text-white">
+                  <svg viewBox="0 0 24 24" className="size-8" fill="none" aria-hidden>
+                    <path
+                      d="M5 12.5 9.5 17 19 7.5"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
                 <h2 className="text-xl font-semibold">You're on the waitlist</h2>
                 <p className="text-sm text-muted">
-                  Thanks. We'll email you when the {PLATFORM_LABELS[platform]} download is ready.
+                  Due to high demand, we can't send the {PLATFORM_SHORT[platform]} download just yet.
+                  We'll email you the download link soon.
                 </p>
                 <button
                   type="button"
                   onClick={close}
-                  className="min-h-12 rounded-xl bg-foreground px-4 py-3 font-medium text-background hover:opacity-90"
+                  className="min-h-12 w-full rounded-xl bg-foreground px-4 py-3 font-medium text-background hover:opacity-90"
                 >
                   Close
                 </button>
               </div>
             ) : step === 0 ? (
               <form onSubmit={saveContact} className="flex flex-col gap-4">
-                <h2 className="text-xl font-semibold">Join the waitlist</h2>
+                <h2 className="text-xl font-semibold">Get Olama</h2>
                 <p className="text-sm text-muted">
-                  {PLATFORM_LABELS[platform]} isn't available yet. Leave your name and email.
+                  Enter your name and email to start using Olama on {PLATFORM_SHORT[platform]}.
                 </p>
                 <label className="flex flex-col gap-2 text-sm text-muted">
                   Name

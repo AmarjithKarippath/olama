@@ -112,8 +112,8 @@ docker compose down
 | `POST` | `/api/auth/login` | none | JSON `{ "password": "..." }` → session cookie |
 | `POST` | `/api/upload` | cookie or `Authorization: Bearer <ADMIN_PASSWORD>` | multipart field `file`, optional `title` |
 | `DELETE` | `/api/videos/:id` | same | deletes row + files |
-| `GET` | `/v/:id` | public | player page |
-| `GET` | `/v/:id/file` | public | MP4 with Range support |
-| `GET` | `/v/:id/poster` | public | JPEG (or SVG placeholder) |
+| `GET` | `/share/:id` | public | player page |
+| `GET` | `/share/:id/file` | public | MP4 with Range support |
+| `GET` | `/share/:id/poster` | public | JPEG (or SVG placeholder) |
 
 Upload response: `{ "id", "url", "title" }`.

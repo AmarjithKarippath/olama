@@ -16,7 +16,7 @@ export function BrandMark({
   return (
     <Link href={href} className={`inline-flex items-center gap-2.5 ${className}`}>
       <Image
-        src="/olama-mark.png"
+        src="/olama-brand.png"
         alt="Olama"
         width={px}
         height={px}

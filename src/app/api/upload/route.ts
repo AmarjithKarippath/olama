@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       createdAt: Date.now(),
     });
 
-    return NextResponse.json({ id, url: `${env.appUrl}/v/${id}`, title });
+    return NextResponse.json({ id, url: `${env.appUrl}/share/${id}`, title });
   } catch (error) {
     await fs.rm(tmpPath, { force: true });
     const message = error instanceof Error ? error.message : "Upload failed";

@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Not found" };
   }
   const env = getEnv();
-  const url = `${env.appUrl}/v/${id}`;
-  const poster = `${env.appUrl}/v/${id}/poster`;
-  const file = `${env.appUrl}/v/${id}/file`;
+  const url = `${env.appUrl}/share/${id}`;
+  const poster = `${env.appUrl}/share/${id}/poster`;
+  const file = `${env.appUrl}/share/${id}/file`;
   const description = "Watch this video on Olama.";
 
   return {
@@ -63,9 +63,9 @@ export default async function WatchPage({ params }: Props) {
           controls
           playsInline
           preload="metadata"
-          poster={`/v/${id}/poster`}
+          poster={`/share/${id}/poster`}
         >
-          <source src={`/v/${id}/file`} type={video.mimeType} />
+          <source src={`/share/${id}/file`} type={video.mimeType} />
           Your browser does not support video playback.
         </video>
       </div>

@@ -17,7 +17,7 @@ export default function AdminPage() {
     createdAt: video.createdAt,
     durationSec: video.durationSec,
     sizeBytes: video.sizeBytes,
-    url: `${env.appUrl}/v/${video.id}`,
+    url: `${env.appUrl}/share/${video.id}`,
   }));
   const signups = listWaitlist();
 
