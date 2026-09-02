@@ -45,6 +45,16 @@ export function UploadForm({ maxUploadMb }: { maxUploadMb: number }) {
     };
     xhr.onload = () => {
       setPending(false);
+      if (xhr.status === 413) {
+        setError(
+          "File is too large for the proxy. Cloudflare Free/Pro caps uploads at about 100 MB. Try a smaller file, or upload on the server at http://localhost:3000/admin.",
+        );
+        return;
+      }
+      if (xhr.status === 502 || xhr.status === 504) {
+        setError("The server dropped the upload. Wait a few seconds and try again.");
+        return;
+      }
       try {
         const payload = JSON.parse(xhr.responseText) as { url?: string; error?: string };
         if (xhr.status >= 200 && xhr.status < 300 && payload.url) {
@@ -62,7 +72,9 @@ export function UploadForm({ maxUploadMb }: { maxUploadMb: number }) {
     };
     xhr.onerror = () => {
       setPending(false);
-      setError("Network error");
+      setError(
+        "The connection dropped. Large files often fail through Cloudflare (100 MB limit on Free). Try a smaller file or upload locally.",
+      );
     };
     xhr.send(body);
   }

@@ -76,6 +76,8 @@ sudo docker run -d --name cloudflared --restart unless-stopped --network host \
 
 Connector logs (`docker logs -f cloudflared`) should show the tunnel is connected. Then open [https://olama.so](https://olama.so).
 
+Cloudflare Free/Pro rejects uploads over about **100 MB** with HTTP 413. Upload larger files at [http://localhost:3000/admin](http://localhost:3000/admin) on the machine, or raise the zone **Maximum Upload Size** on a paid plan. A 502 on the site usually means nginx cannot reach the app — `docker compose ps` and `docker compose logs web`.
+
 Do not commit the tunnel token. Do not point DNS at a Tailscale or CGNAT address.
 
 ## Backup and updates
